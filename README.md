@@ -1,6 +1,6 @@
-# Noodlr Studio site
+# noodlr Studio site
 
-A static SvelteKit site for Noodlr Studio Ltd and Noodlr Board, designed for GitHub Pages.
+A static SvelteKit site for noodlr Studio Ltd and noodlr Board, designed for GitHub Pages.
 
 ## Run locally
 
@@ -23,11 +23,11 @@ The Devlog is served at `/blog/`. Add each entry to `src/lib/blog/posts.js` and 
 
 ## Early access signup form
 
-`src/lib/BetaForm.svelte` renders the Noodlr-styled early-access form and submits to EmailOctopus form `8a288f50-d60d-11f1-ba1c-2be2e501fef4`. Manage subscribers, confirmation emails and spam settings in the EmailOctopus dashboard. Add a privacy-policy link before collecting a larger mailing list.
+`src/lib/BetaForm.svelte` renders the noodlr-styled early-access form and submits to EmailOctopus form `8a288f50-d60d-11f1-ba1c-2be2e501fef4`. Manage subscribers, confirmation emails and spam settings in the EmailOctopus dashboard. Add a privacy-policy link before collecting a larger mailing list.
 
 ## Board previews
 
-The node previews on the homepage are Svelte recreations of Noodlr Board nodes, in `src/lib/board/`. Colours, ports and cable styling mirror the board app's own tokens. Edit `Node.svelte` to change a node, and `+page.svelte` to rearrange a board.
+The node previews on the homepage are Svelte recreations of noodlr Board nodes, in `src/lib/board/`. Colours, ports and cable styling mirror the board app's own tokens. Edit `Node.svelte` to change a node, and `+page.svelte` to rearrange a board.
 
 ## Things to customise
 

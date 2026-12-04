@@ -26,7 +26,7 @@
   <article>
     <form method="dialog"><button class="close" aria-label="Close the manifesto">×</button></form>
 
-    <span class="k">The noodlr manifesto</span>
+    <span class="k">The <span style="text-transform:none">noodlr</span> manifesto</span>
     <h2 id="manifesto-title">Musical ideas don’t spring into existence arranged on a timeline.</h2>
     <p class="lead">They begin with a hum, a tap on the table, a randomly named voice note, a radio snippet, a sample, or someone saying ‘hang on play that riff again…’</p>
 
