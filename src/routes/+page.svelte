@@ -13,6 +13,7 @@
   const testflight = 'https://testflight.apple.com/join/8TDpgyAt';
   const adc = 'https://conference.audio.dev/session/2026/spaces-outside-the-daw/';
   const play = 'https://noodlr.xyz';
+  const dawGuide = 'https://noodlr.xyz/docs/daw-plugin/';
 
   const rooms = [
     { id: 'capture', name: 'Capture', colour: '#ff5b4d' },
@@ -26,9 +27,9 @@
 
 <svelte:head>
   <title>noodlr Studio · A musical space to Play &amp; Plan</title>
-  <meta name="description" content="noodlr is a creative board for musicians: play before production, plan what comes next, and bring your web plugins along. Join the early access list." />
+  <meta name="description" content="noodlr is a creative board for musicians: play before production, plan what comes next, bring your web plugins along, and open it all inside your DAW as a plugin. Join the early access list." />
   <meta property="og:title" content="noodlr · A musical space to Play &amp; Plan" />
-  <meta property="og:description" content="A board for everything around the DAW. Play before. Plan after. Make more music together." />
+  <meta property="og:description" content="A board for everything around the DAW, and a plugin that brings it inside. Play before. Plan after. Make more music together." />
 </svelte:head>
 
 <header class="wrap">
@@ -49,7 +50,7 @@
       <span class="k slug"><b>noodlr studio</b> your space to play + plan music.</span>
       <h1>A musical space to <span class="w-play">Play</span> &amp; <span class="w-plan">Plan</span></h1>
       <div class="hero-row">
-        <p>Before production there's play: hums, loops, jams. After it there's planning: the release, the artwork, the gig. noodlr gives both a proper home.</p>
+        <p>Before production there's play: hums, loops, jams. After it there's planning: the release, the artwork, the gig. noodlr gives both a proper home, and opens inside your DAW for everything in between.</p>
         <div class="ctas">
           <a class="btn mint" href={play} target="_blank" rel="noopener">Just Play <span aria-hidden="true">↗</span></a>
           <a class="btn coral" href="#join">Sign up for early access</a>
@@ -92,7 +93,7 @@
           <PlanRoom />
         </div>
         <div id="room-capture" class="room-pane capture-pane" role="tabpanel" hidden={room !== 'capture'}>
-          <p><strong>Catch it before it disappears.</strong> Record on your phone, tag the take, add a photo or a note. It lands on the board as a Tape Loop.</p>
+          <p><strong>Catch it before it disappears.</strong> Record on your phone, tag the take, add a photo or a note. It lands on the board as a Tape Loop, ready to drag into your DAW.</p>
           <CaptureRoom />
         </div>
       </div>
@@ -105,7 +106,7 @@
         <span class="jack">{@html audioIcon}</span>
         <div class="stage-h">
           <div><span class="k">Input</span><h2>A hum. A tap on the table. A radio snippet.</h2></div>
-          <p class="lede">Ideas show up anywhere. Capture them on your phone in seconds, whistle a melody into MIDI, or grab a clip off the radio.</p>
+          <p class="lede">Ideas show up anywhere. Capture them on your phone in seconds, whistle a melody into MIDI, or grab a clip off the radio. It all waits on the board until you want it in your DAW.</p>
         </div>
         <div class="inputs">
           <CaptureRoom />
@@ -153,25 +154,30 @@
       <section class="stage" id="daw">
         <span class="jack">{@html audioIcon}</span>
         <div class="stage-h">
-          <div><span class="k">Your DAW</span><h2>Timelines are brilliant. They're just not the only way.</h2></div>
-          <p class="lede">We love DAWs, and we'll happily lose an afternoon to automation lanes. noodlr boards will get mini timelines of their own too. But music also happens in loops, sketches, conversations and plans, so noodlr makes space for those, either side of your DAW.</p>
+          <div><span class="k">Inside your DAW · AU + VST3 plugin</span><h2>Outside the DAW. And inside it too.</h2></div>
+          <p class="lede">Load noodlr on an instrument track in Logic Pro, Ableton Live or your favourite DAW and your board opens right there. It plays through the track, follows your tempo, and hands over loops and MIDI with a drag. What you started on your phone, on the board and with your bandmates arrives in your session.</p>
         </div>
+        <ol class="journey">
+          <li><span>01 · Capture</span><h3>Hum it into your phone.</h3><p>A voice note on the bus, a riff at soundcheck. Capture records it and you tag it.</p></li>
+          <li><span>02 · Board</span><h3>Find it in context.</h3><p>It lands on the board next to the bassline, the lyric and the conversation it belongs with.</p></li>
+          <li><span>03 · DAW</span><h3>Drag it onto a track.</h3><p>Open noodlr in your DAW and drag the take, or a whole MIDI part, straight into your project.</p></li>
+        </ol>
         <div class="boxed">
-          <Board width={1480} height={560} minScale={0.5} focus={0} label="Play to DAW to Plan" cables={['flow-tape.out>flow-daw.in', 'flow-bass.out>flow-daw.in', 'flow-kal.out>flow-daw.in', 'flow-daw.out>flow-plan.in']}>
-            <span class="tag" style="left:40px;top:28px">● Play · before</span>
-            <span class="tag" style="left:730px;top:28px">Your DAW</span>
+          <Board width={1480} height={560} minScale={0.5} focus={0} label="A phone voice note and board instruments flowing into noodlr inside a DAW, then on to the Plan room" cables={['flow-tape.out>flow-daw.in', 'flow-bass.out>flow-daw.in', 'flow-kal.out>flow-daw.in', 'flow-daw.out>flow-plan.in']}>
+            <span class="tag" style="left:40px;top:28px">● Your board</span>
+            <span class="tag" style="left:700px;top:28px">Your DAW · noodlr plugin</span>
             <span class="tag" style="left:1050px;top:28px">● Plan · after</span>
-            <Node type="tape" id="flow-tape" x={40} y={70} />
+            <Node type="tape" id="flow-tape" x={40} y={70} file="Voice Note 37.m4a" label="Voice note · from your phone" />
             <Node type="synth" id="flow-bass" x={40} y={300} label="Bass synth" />
             <Node type="kalimba" id="flow-kal" x={390} y={190} w={260} />
-            <div class="nb-node daw-node" data-id="flow-daw" style="left:730px;top:200px;width:260px">
+            <div class="nb-node daw-node" data-id="flow-daw" style="left:700px;top:180px;width:300px">
               <span class="nb-port l" data-port="in" data-type="audio" style="top:50%">{@html audioIcon}</span>
               <span class="nb-port r" data-port="out" data-type="audio" style="top:50%">{@html audioIcon}</span>
               <div class="ruler"><span>1</span><span>5</span><span>9</span><span>13</span><span>17</span></div>
               <div class="tl">
-                <div><i style="left:4%;width:60%;--c:#ff8652"></i></div>
-                <div><i style="left:20%;width:70%;--c:#8b82ff"></i></div>
-                <div><i style="left:10%;width:30%;--c:#52e2b8"></i><i style="left:50%;width:40%;--c:#52e2b8"></i></div>
+                <div><b>noodlr</b><i style="left:4%;width:92%;--c:#00d19b"></i></div>
+                <div><b>Voice Note 37</b><i style="left:20%;width:44%;--c:#ff8652"></i></div>
+                <div><b>Bass MIDI</b><i style="left:10%;width:30%;--c:#8b82ff"></i><i style="left:50%;width:40%;--c:#8b82ff"></i></div>
               </div>
               <div class="fname">EP track 1 FINAL FINAL v4.1</div>
             </div>
@@ -181,6 +187,15 @@
             </div>
           </Board>
         </div>
+        <ul class="daw-feats">
+          <li><b>Plays through your track</b>The board's instruments come out of the noodlr instrument track. Route it to an audio track to record the lot.</li>
+          <li><b>Follows your tempo</b>Press Play in the DAW and BeatBox, Sequencer and Looper come in on the next bar, at your project's tempo.</li>
+          <li><b>Drag loops and MIDI</b>Drag Tape Loops and MIDI clips from the board onto your tracks, trimmed the way you left them.</li>
+          <li><b>MIDI, node by node</b>Give each node its own DAW channel and record every part on a track of its own.</li>
+          <li><b>One node, one instrument</b>Focus a single node and it fills the plugin window, like any other instrument.</li>
+          <li><b>Saved with your project</b>Reopen the session and noodlr is back where you left it.</li>
+        </ul>
+        <a class="btn ink guide" href={dawGuide} target="_blank" rel="noopener">Read the DAW plugin guide <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="stage" id="plan">
@@ -255,7 +270,7 @@
 <Manifesto bind:this={manifesto} />
 
 <style>
-  /* Signal chain: one cable runs down the page, Input → Play → DAW → Plan → Values. */
+  /* Signal chain: one unbroken cable runs down the page, Input → Play → DAW → Plan → Values. */
   :global(:root) {
     --cream: #eee4d0; --cream-2: #e4d8c0; --ink: #1b1a17; --soft: #5f574b; --coral: #ff8652; --green: #00704f; --mint: #00d19b;
     --display: 'Unbounded', 'Avenir Next', sans-serif; --body: 'Figtree', 'Avenir Next', 'Segoe UI', sans-serif; --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
@@ -316,7 +331,7 @@
   /* chain */
   .chain { position: relative; }
   .chain .inner { position: relative; }
-  .chain .inner::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: linear-gradient(var(--coral), var(--coral) 52%, #6a6f7d 52%, #6a6f7d 62%, var(--coral) 62%); }
+  .chain .inner::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--coral); }
   .stage { position: relative; padding-block: clamp(56px, 8vw, 100px); padding-left: 48px; }
   .jack { position: absolute; left: 1px; top: clamp(56px, 8vw, 100px); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--cream); display: grid; place-items: center; box-shadow: 0 0 0 6px var(--cream); }
   .jack :global(svg) { width: 13px; height: 13px; }
@@ -344,8 +359,20 @@
   .ruler { display: flex; justify-content: space-between; font: 600 9px/1 var(--nb-mono); color: #7a776f; border-bottom: 1px solid #b8b5ad; padding-bottom: 5px; }
   .tl { display: grid; gap: 5px; margin-top: 10px; }
   .tl div { height: 24px; border-radius: 5px; background: #c5c2ba; position: relative; overflow: hidden; }
+  .tl b { position: absolute; z-index: 1; left: 6px; top: 50%; transform: translateY(-50%); font: 600 9px/1 var(--nb-mono); color: #1b1a17; background: rgba(217, 214, 207, .85); padding: 2px 4px; border-radius: 3px; }
   .tl i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--c); opacity: .85; }
   .fname { font: 600 11px/1.2 var(--nb-mono); margin-top: 10px; color: #55524b; }
+  .journey { list-style: none; padding: 0; margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .journey li { position: relative; padding: 20px; border-radius: 20px; background: var(--cream-2); }
+  .journey li:not(:last-child)::after { content: '→'; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); z-index: 1; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: var(--ink); font: 700 13px/1 var(--body); }
+  .journey span { font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+  .journey h3 { margin: 10px 0 6px; font: 800 1.2rem/1.1 var(--display); letter-spacing: -.03em; }
+  .journey p { margin: 0; color: var(--soft); font-size: 15px; }
+  .daw-feats { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .daw-feats li { padding: 18px 20px; border-radius: 20px; background: var(--ink); color: #c9bfa9; font-size: 15px; }
+  .daw-feats b { display: block; margin-bottom: 6px; color: var(--cream); font: 700 1rem/1.2 var(--body); }
+  .guide { margin-top: 28px; }
+  @media (max-width: 860px) { .journey, .daw-feats { grid-template-columns: 1fr; } .journey li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -13px; transform: translateX(-50%); } }
   .plan-node { padding: 8px !important; background: #f3eee6 !important; border: 0 !important; }
   .plan-node .nb-port { background: #f3eee6; }
   .plan-node :global(.pr) { padding: 0; gap: 8px; background: transparent; }
