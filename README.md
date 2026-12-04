@@ -19,7 +19,7 @@ The Pages workflow sets an empty `BASE_PATH` for the `noodlr.studio` custom doma
 
 ## Devlog
 
-The Devlog is served at `/blog/`. Add each entry to `src/lib/blog/posts.js` and add an article with the matching slug under `src/lib/blog/posts/`. List the newest entry first and date it for publication. Keep measurements with their test conditions, and link the evidence when it can be shared. The build prerenders every registered article.
+The Devlog is served at `/blog/`. Add each entry to `src/lib/blog/posts.js` and add an article with the matching slug under `src/lib/blog/posts/`. List the newest entry first and date it for publication. Keep measurements with their test conditions, and link the evidence when it can be shared. The build prerenders every registered article. To share a post before it appears on the Devlog, set `unlisted: true` and leave out `number`: the article still builds at `/blog/<slug>/`, but the index skips it and the page asks search engines not to index it.
 
 ## Early access signup form
 
