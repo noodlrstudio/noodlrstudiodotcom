@@ -11,7 +11,7 @@
 </svelte:head>
 
 <main class="log-wrap log-index">
-  <p class="kicker">noodlr Board</p>
+  <p class="kicker"><span style="text-transform:none">noodlr</span> Board</p>
   <h1>Devlog</h1>
   <p class="intro">Notes from building noodlr Board. What changed, what we measured, and what we’re trying next.</p>
   <div class="featured"><PatchFigure /></div>
