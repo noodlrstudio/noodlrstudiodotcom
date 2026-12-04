@@ -1,4 +1,14 @@
+// Unlisted posts are built and reachable by their URL, but stay off the
+// Devlog index and out of search engines. Share the link directly.
 export const posts = [
+  {
+    slug: 'noodlr-spatial-quest-3-concepts',
+    date: '2026-12-04',
+    title: 'Ten ideas for noodlr in mixed reality',
+    summary: 'We built twelve prototypes of the noodlr canvas for Meta Quest 3, each played with hands or controllers. These are the ten we like best, captured in the headset.',
+    topic: 'Spatial prototypes',
+    unlisted: true
+  },
   {
     number: 2,
     slug: 'spatial-audio-thawney-creative-code-jam',
@@ -16,6 +26,8 @@ export const posts = [
     topic: 'Audio engineering'
   }
 ];
+
+export const listedPosts = posts.filter((post) => !post.unlisted);
 
 export const formatDate = (/** @type {string} */ date) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(date));

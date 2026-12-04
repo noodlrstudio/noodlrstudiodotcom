@@ -13,12 +13,13 @@
   <meta property="og:description" content={post.summary} />
   <meta property="og:type" content="article" />
   <link rel="canonical" href={`https://noodlr.studio/blog/${post.slug}/`} />
+  {#if post.unlisted}<meta name="robots" content="noindex" />{/if}
 </svelte:head>
 
 <main class="log-wrap log-article">
   <article>
     <a class="back-link" href={`${base}/blog/`}>← All posts</a>
-    <p class="kicker">Devlog {String(post.number).padStart(2, '0')} · <time datetime={post.date}>{formatDate(post.date)}</time> · {post.topic}</p>
+    <p class="kicker">{post.unlisted ? 'Devlog preview' : `Devlog ${String(post.number).padStart(2, '0')}`} · <time datetime={post.date}>{formatDate(post.date)}</time> · {post.topic}</p>
     <h1>{post.title}</h1>
     <p class="intro">{post.summary}</p>
     <div class="log-prose"><Body /></div>
