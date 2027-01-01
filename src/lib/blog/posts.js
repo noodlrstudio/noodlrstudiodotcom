@@ -2,6 +2,14 @@
 // Devlog index and out of search engines. Share the link directly.
 export const posts = [
   {
+    number: 3,
+    slug: 'jamuary-public-spaces',
+    date: '2027-01-01',
+    title: 'Jamuary: 31 jams in one noodlr Space',
+    summary: 'We’re making a jam every day in January. The whole month is in one public Space that you can open, clone and play along with.',
+    topic: 'Jamuary 2027'
+  },
+  {
     slug: 'noodlr-spatial-quest-3-concepts',
     date: '2026-12-04',
     title: 'Ten ideas for noodlr in mixed reality',
