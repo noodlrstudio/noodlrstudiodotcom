@@ -8,6 +8,7 @@
   import CaptureRoom from '$lib/board/CaptureRoom.svelte';
   import BetaForm from '$lib/BetaForm.svelte';
   import Manifesto from '$lib/Manifesto.svelte';
+  import Jamuary from '$lib/Jamuary.svelte';
   import { audioIcon, midiIcon } from '$lib/board/icons.js';
 
   const testflight = 'https://testflight.apple.com/join/8TDpgyAt';
@@ -31,6 +32,8 @@
   <meta property="og:title" content="noodlr · A musical space to Play &amp; Plan" />
   <meta property="og:description" content="A board for everything around the DAW, and a plugin that brings it inside. Play before. Plan after. Make more music together." />
 </svelte:head>
+
+<a class="promo" href="#jamuary"><b>Jamuary is on.</b> 31 days, 31 new jams <span aria-hidden="true">↓</span></a>
 
 <header class="wrap">
   <div class="inner">
@@ -99,6 +102,8 @@
       </div>
     </div>
   </section>
+
+  <Jamuary />
 
   <div class="chain wrap">
     <div class="inner">
@@ -294,6 +299,10 @@
   .btn.line { background: transparent; color: var(--ink); }
   .btn.coral { background: var(--coral); border-color: var(--coral); color: var(--ink); }
   .btn.mint { background: var(--mint); color: var(--ink); }
+
+  .promo { display: block; padding: 11px 16px; background: #b7a2ff; color: #1e1e1e; text-align: center; text-decoration: none; font: 500 15px/1.3 var(--body); }
+  .promo:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .promo:focus-visible { outline-color: #1e1e1e; outline-offset: -4px; }
 
   header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   header .inner { height: 72px; display: flex; align-items: center; gap: 16px; max-width: none; }
