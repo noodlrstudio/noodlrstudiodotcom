@@ -2,6 +2,14 @@
 // Devlog index and out of search engines. Share the link directly.
 export const posts = [
   {
+    number: 4,
+    slug: 'faster-public-spaces',
+    date: '2027-01-02',
+    title: 'Opening 31 jams on a phone',
+    summary: 'The Jamuary Space started 35 audio worklets before anyone pressed play. Visitors now load each Noodle when they open it.',
+    topic: 'Performance'
+  },
+  {
     slug: 'noodlr-spatial-quest-3-concepts',
     date: '2026-12-04',
     title: 'Ten ideas for noodlr in mixed reality',
